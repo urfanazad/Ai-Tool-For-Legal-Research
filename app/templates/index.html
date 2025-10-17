@@ -13,21 +13,43 @@
             <input type="text" id="search-box" placeholder="Enter your legal query...">
             <button id="search-button">Search</button>
         </div>
+
+        <div class="search-options">
+            <label class="switch">
+                <input type="checkbox" id="search-mode-toggle">
+                <span class="slider round"></span>
+            </label>
+            <span id="search-mode-label">Keyword Search</span>
+        </div>
         <div id="results-container">
             <h2>Results</h2>
             <ul id="results-list"></ul>
         </div>
     </div>
     <script>
+        const searchModeToggle = document.getElementById('search-mode-toggle');
+        const searchModeLabel = document.getElementById('search-mode-label');
+
+        searchModeToggle.addEventListener('change', () => {
+            if (searchModeToggle.checked) {
+                searchModeLabel.textContent = 'Semantic Search';
+            } else {
+                searchModeLabel.textContent = 'Keyword Search';
+            }
+        });
+
         document.getElementById('search-button').addEventListener('click', async () => {
             const query = document.getElementById('search-box').value;
+            const mode = searchModeToggle.checked ? 'semantic' : 'keyword';
+
             const response = await fetch('/search', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ query })
+                body: JSON.stringify({ query, mode })
             });
+
             const results = await response.json();
             const resultsList = document.getElementById('results-list');
             resultsList.innerHTML = '';
@@ -41,7 +63,7 @@
 
                 const summary = document.createElement('div');
                 summary.className = 'result-summary';
-                summary.textContent = result.summary;
+                summary.innerHTML = result.summary;
 
                 listItem.appendChild(title);
                 listItem.appendChild(summary);
