@@ -32,9 +32,20 @@
             const resultsList = document.getElementById('results-list');
             resultsList.innerHTML = '';
             results.forEach(result => {
-                const li = document.createElement('li');
-                li.textContent = result.title;
-                resultsList.appendChild(li);
+                const listItem = document.createElement('li');
+                listItem.className = 'result-item';
+
+                const title = document.createElement('div');
+                title.className = 'result-title';
+                title.textContent = result.title;
+
+                const summary = document.createElement('div');
+                summary.className = 'result-summary';
+                summary.textContent = result.summary;
+
+                listItem.appendChild(title);
+                listItem.appendChild(summary);
+                resultsList.appendChild(listItem);
             });
         });
     </script>

@@ -3,17 +3,36 @@ import os
 
 app = Flask(__name__)
 
-def search_documents(query):
+# Load documents into memory at startup
+def load_documents():
     documents = []
     doc_dir = 'app/legal_documents'
+    if not os.path.exists(doc_dir):
+        os.makedirs(doc_dir)
     for filename in os.listdir(doc_dir):
         if filename.endswith(".txt"):
             with open(os.path.join(doc_dir, filename), 'r') as f:
                 content = f.read()
-                if query.lower() in content.lower():
-                    title = content.splitlines()[0].replace("Case Title: ", "")
-                    documents.append({"title": title, "summary": content})
+                title = content.splitlines()[0].replace("Case Title: ", "")
+                documents.append({"title": title, "content": content})
     return documents
+
+DOCUMENTS = load_documents()
+
+def search_documents(query):
+    if not query:
+        return []
+
+    query_words = set(query.lower().split())
+
+    results = []
+    for doc in DOCUMENTS:
+        doc_words = set(doc["content"].lower().split())
+        if query_words.issubset(doc_words):
+            summary = ' '.join(doc["content"].splitlines()[1:])[:200] + "..."
+            results.append({"title": doc["title"], "summary": summary})
+
+    return results
 
 @app.route('/')
 def index():

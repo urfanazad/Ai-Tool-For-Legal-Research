@@ -1,0 +1,2 @@
+Case Title: Smith v. Jones
+This case is about a dispute over a software license agreement. The main issue is whether the defendant violated the plaintiff's copyright by reverse-engineering the software. The court found that the defendant's actions were a clear violation of the agreement.
